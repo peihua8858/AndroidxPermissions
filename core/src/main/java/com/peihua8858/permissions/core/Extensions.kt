@@ -232,6 +232,18 @@ fun Context.checkPermission(permission: String): Boolean {
     ) == PackageManager.PERMISSION_GRANTED
 }
 
+@OptIn(ExperimentalContracts::class)
+fun Context.checkPermission(vararg permission: String): Boolean {
+    contract {
+        returns()
+    }
+    return permission.all {
+        ActivityCompat.checkSelfPermission(
+            this, it
+        ) == PackageManager.PERMISSION_GRANTED
+    }
+}
+
 fun Activity.shouldShowRationale(permission: String): Boolean {
     return ActivityCompat.shouldShowRequestPermissionRationale(this, permission)
 }
