@@ -42,7 +42,7 @@ import androidx.compose.ui.platform.LocalContext
 @Composable
 internal fun rememberMutableMultiplePermissionsState(
     permissions: List<String>,
-    onPermissionsResult: (Map<String, Boolean>) -> Unit = {}
+    onPermissionsResult: (MultiplePermissionsState) -> Unit = {}
 ): MultiplePermissionsState {
     // Create mutable permissions that can be requested individually
     val mutablePermissions = rememberMutablePermissionsState(permissions)
@@ -58,7 +58,7 @@ internal fun rememberMutableMultiplePermissionsState(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { permissionsResult ->
         multiplePermissionsState.updatePermissionsStatus(permissionsResult)
-        onPermissionsResult(permissionsResult)
+        onPermissionsResult(multiplePermissionsState)
     }
     DisposableEffect(multiplePermissionsState, launcher) {
         multiplePermissionsState.setLauncher(launcher)

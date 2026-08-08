@@ -37,7 +37,7 @@ import androidx.compose.ui.util.fastMap
 @Composable
 public fun rememberMultiplePermissionsState(
     permissions: List<String>,
-    onPermissionsResult: (Map<String, Boolean>) -> Unit = {}
+    onPermissionsResult: (MultiplePermissionsState) -> Unit = {}
 ): MultiplePermissionsState {
     return rememberMultiplePermissionsState(permissions, onPermissionsResult, emptyMap())
 }
@@ -58,7 +58,7 @@ public fun rememberMultiplePermissionsState(
 @Composable
 public fun rememberMultiplePermissionsState(
     permissions: List<String>,
-    onPermissionsResult: (Map<String, Boolean>) -> Unit = {},
+    onPermissionsResult: (MultiplePermissionsState) -> Unit = {},
     previewPermissionStatuses: Map<String, PermissionStatus> = emptyMap()
 ): MultiplePermissionsState {
     return when {
