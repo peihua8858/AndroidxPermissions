@@ -256,3 +256,23 @@ val PermissionStatus.shouldShowRationale: Boolean
         PermissionStatus.Granted -> false
         is PermissionStatus.Denied -> shouldShowRationale
     }
+
+fun List<PermissionState>?.splicePermissions(and: String): String {
+    if (isNullOrEmpty()) {
+        return ""
+    }
+    val sb = StringBuilder()
+    val length = size
+    var permission: String
+    for ((index, item) in this.withIndex()) {
+        permission = item.permission.substring(item.permission .lastIndexOf(".") + 1)
+        permission = permission.replace("_".toRegex(), " ")
+        sb.append("\"")
+            .append(permission)
+            .append("\"")
+        if (index < length - 1) {
+            sb.append(and)
+        }
+    }
+    return sb.toString()
+}
